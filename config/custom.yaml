@@ -1,7 +1,11 @@
 zotero:
   user_id: ${oc.env:ZOTERO_ID}
   api_key: ${oc.env:ZOTERO_KEY}
-  include_path: null # Or set a list of glob patterns, e.g. ["Ebodied AI", "Ebodied AI/**"]
+  include_path:
+    - "Ebodied AI/RUA"
+    - "Ebodied AI/RUA/**"
+    - "Ebodied AI/Agent"
+    - "Ebodied AI/Agent/**"
 
 email:
   enabled: false
@@ -18,7 +22,8 @@ llm:
     base_url: ${oc.env:OPENAI_API_BASE}
   api_mode: chat_completion
   generation_kwargs:
-    model: gpt-4o-mini
+    model: deepseek-chat
+    max_tokens: 4096
   language: Chinese
 
 source:
