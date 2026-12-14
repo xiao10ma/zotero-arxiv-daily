@@ -22,7 +22,7 @@ llm:
     base_url: ${oc.env:OPENAI_API_BASE}
   api_mode: chat_completion
   generation_kwargs:
-    model: deepseek-chat
+    model: deepseek-flash
     max_tokens: 4096
   language: Chinese
 
