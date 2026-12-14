@@ -31,6 +31,6 @@ source:
     category: ["cs.RO", "cs.CV"]
 
 executor:
-  debug: ${oc.env:DEBUG,false}
+  debug: false
   max_paper_num: 15
   source: ['arxiv']
