@@ -51,7 +51,13 @@ class Paper:
 
     def _generate_tldr_with_llm(self, openai_client:OpenAI,llm_params:dict) -> str:
         lang = llm_params.get('language', 'English')
-        prompt = f"Given the following information of a paper, generate a one-sentence TLDR summary in {lang}:\n\n"
+        prompt = (
+            f"Given the following information of a paper, generate a concise structured TL;DR in {lang} "
+            "covering three aspects (1-2 concise sentences per aspect, strictly grounded in the provided text):\n"
+            "1. Motivation: what problem, bottleneck, or limitation the authors address and why.\n"
+            "2. What they did: the core method, architecture, algorithm, or key technical contribution.\n"
+            "3. Results: the main experimental outcomes, benchmark/real-world performance, or key findings.\n\n"
+        )
         if self.title:
             prompt += f"Title:\n {self.title}\n\n"
 
@@ -77,7 +83,15 @@ class Paper:
             [
                 {
                     "role": "system",
-                    "content": f"You are an assistant who perfectly summarizes scientific paper, and gives the core idea of the paper to the user. Your answer should be in {lang}.",
+                    "content": (
+                        f"You are a rigorous research assistant who summarizes scientific papers in {lang}. "
+                        "Always format the output as exactly three lines without extra headings or preamble:\n"
+                        "- **动机**：...\n"
+                        "- **做了什么**：...\n"
+                        "- **结果如何**：...\n"
+                        "(If the target language is not Chinese, translate the three bold labels naturally into the target language.) "
+                        "Be specific and concise; never fabricate numbers or claims not present in the paper."
+                    ),
                 },
                 {"role": "user", "content": prompt},
             ],

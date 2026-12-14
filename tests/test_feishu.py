@@ -74,6 +74,14 @@ def test_render_feishu_cards_empty():
     assert "暂无" in cards[0]["card"]["elements"][0]["text"]["content"]
 
 
+def test_render_feishu_cards_preserves_multiline_tldr():
+    tldr = "- **动机**：现有方法泛化性差。\n- **做了什么**：提出新的分层策略框架。\n- **结果如何**：真机成功率提升 18%。"
+    papers = [make_sample_paper(title="Paper 1", score=8.5, tldr=tldr)]
+    cards = render_feishu_cards(papers, date_str="2026-12-14")
+    body = cards[0]["card"]["elements"][0]["text"]["content"]
+    assert "💡 **TL;DR**:\n- **动机**：现有方法泛化性差。\n- **做了什么**：提出新的分层策略框架。\n- **结果如何**：真机成功率提升 18%。" in body
+
+
 def test_render_feishu_cards_with_keyword():
     papers = [make_sample_paper(title="Paper 1", score=7.0, tldr="TLDR")]
     cards = render_feishu_cards(papers, date_str="2026-12-14", keyword="arXiv")

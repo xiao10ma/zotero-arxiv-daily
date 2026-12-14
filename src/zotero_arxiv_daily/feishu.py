@@ -69,10 +69,14 @@ def _format_paper_element(index: int, paper: Paper) -> dict:
     aff_line = f"🏛️ *{_format_affiliations(paper.affiliations)}*"
 
     tldr_raw = paper.tldr or paper.abstract or "暂无摘要"
-    tldr_clean = " ".join(str(tldr_raw).split())
-    if len(tldr_clean) > 600:
-        tldr_clean = tldr_clean[:597] + "..."
-    tldr_line = f"💡 **TL;DR**: {tldr_clean}"
+    tldr_lines = [" ".join(line.split()) for line in str(tldr_raw).strip().splitlines() if line.strip()]
+    tldr_clean = "\n".join(tldr_lines) if tldr_lines else "暂无摘要"
+    if len(tldr_clean) > 1200:
+        tldr_clean = tldr_clean[:1197] + "..."
+    if "\n" in tldr_clean:
+        tldr_line = f"💡 **TL;DR**:\n{tldr_clean}"
+    else:
+        tldr_line = f"💡 **TL;DR**: {tldr_clean}"
 
     content = "\n".join([title_line, meta_line, authors_line, aff_line, tldr_line])
     return {
