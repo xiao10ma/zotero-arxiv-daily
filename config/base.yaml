@@ -16,11 +16,20 @@ source:
     include_new_versions: false # Whether to include revised versions (v2, v3, ...) of previously posted chemrxiv preprints in addition to new first postings. chemrxiv has no category filter: all new preprints (a few dozen per day) are retrieved via Crossref and left to the reranker. Example: true
 
 email:
-  sender: ??? # The email account of the SMTP server that sends you email. Example: abc@qq.com
-  receiver: ??? # The email account that receives the paper list. Example: abc@outlook.com
-  smtp_server: ??? # The SMTP server that sends the email. Ask your email provider (Gmail, QQ, Outlook, ...) for its SMTP server. Example: smtp.qq.com
-  smtp_port: ??? # The port of SMTP server. Example: 465
-  sender_password: ??? # The password of the sender account. Note that it's not necessarily the password for logging in the e-mail client, but the authentication code for SMTP service. Ask your email provider for this. Example: abcdefghijklmn
+  enabled: null # null = auto-enable when sender/receiver/smtp_server are set; set false to disable email.
+  sender: null # The email account of the SMTP server that sends you email. Example: abc@qq.com
+  receiver: null # The email account that receives the paper list. Example: abc@outlook.com
+  smtp_server: null # The SMTP server that sends the email. Ask your email provider (Gmail, QQ, Outlook, ...) for its SMTP server. Example: smtp.qq.com
+  smtp_port: null # The port of SMTP server. Example: 465
+  sender_password: null # The password of the sender account. Note that it's not necessarily the password for logging in the e-mail client, but the authentication code for SMTP service. Ask your email provider for this. Example: abcdefghijklmn
+
+feishu:
+  enabled: false # Set true to push interactive cards to a Feishu custom bot webhook.
+  webhook_url: null # Feishu custom bot webhook URL. Example: https://open.feishu.cn/open-apis/bot/v2/hook/xxxx
+  signing_secret: null # Optional signing secret when signature verification is enabled on the Feishu bot.
+  keyword: null # Optional keyword when keyword verification is enabled on the Feishu bot.
+  papers_per_card: 5 # Maximum number of papers per Feishu interactive card.
+  timeout_seconds: 15 # HTTP timeout in seconds for Feishu webhook requests.
 
 llm:
   api:

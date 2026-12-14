@@ -1,14 +1,16 @@
 zotero:
   user_id: ${oc.env:ZOTERO_ID}
   api_key: ${oc.env:ZOTERO_KEY}
-  include_path: null # Or set a list of glob patterns, e.g. ["2026/survey/**","2026/reading-group/**"]
+  include_path: null # Or set a list of glob patterns, e.g. ["Ebodied AI", "Ebodied AI/**"]
 
 email:
-  sender: ${oc.env:SENDER}
-  receiver: ${oc.env:RECEIVER}
-  smtp_server: smtp.qq.com
-  smtp_port: 465
-  sender_password: ${oc.env:SENDER_PASSWORD}
+  enabled: false
+
+feishu:
+  enabled: true
+  webhook_url: ${oc.env:FEISHU_WEBHOOK_URL,null}
+  signing_secret: ${oc.env:FEISHU_WEBHOOK_SECRET,null}
+  papers_per_card: 5
 
 llm:
   api:
@@ -17,11 +19,13 @@ llm:
   api_mode: chat_completion
   generation_kwargs:
     model: gpt-4o-mini
+  language: Chinese
 
 source:
   arxiv:
-    category: ["cs.AI","cs.CV","cs.LG","cs.CL"]
+    category: ["cs.RO", "cs.CV"]
 
 executor:
-  debug: ${oc.env:DEBUG,null}
+  debug: ${oc.env:DEBUG,false}
+  max_paper_num: 15
   source: ['arxiv']
